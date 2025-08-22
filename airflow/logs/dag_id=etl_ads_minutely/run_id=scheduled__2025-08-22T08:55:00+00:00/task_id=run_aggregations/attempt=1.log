@@ -1,0 +1,59 @@
+[2025-08-22T08:56:29.435+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-22T08:56:29.888+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_ads_minutely.run_aggregations scheduled__2025-08-22T08:55:00+00:00 [queued]>
+[2025-08-22T08:56:29.907+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_ads_minutely.run_aggregations scheduled__2025-08-22T08:55:00+00:00 [queued]>
+[2025-08-22T08:56:29.908+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2025-08-22T08:56:29.942+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_aggregations> on 2025-08-22 08:55:00+00:00
+[2025-08-22T08:56:29.962+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=788) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-22T08:56:29.966+0000] {standard_task_runner.py:64} INFO - Started process 790 to run task
+[2025-08-22T08:56:29.963+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_ads_minutely', 'run_aggregations', 'scheduled__2025-08-22T08:55:00+00:00', '--job-id', '84', '--raw', '--subdir', 'DAGS_FOLDER/etl_ads.py', '--cfg-path', '/tmp/tmpcmuxln1u']
+[2025-08-22T08:56:29.970+0000] {standard_task_runner.py:91} INFO - Job 84: Subtask run_aggregations
+[2025-08-22T08:56:30.116+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_ads_minutely.run_aggregations scheduled__2025-08-22T08:55:00+00:00 [running]> on host ddee34562b53
+[2025-08-22T08:56:30.400+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_ads_minutely' AIRFLOW_CTX_TASK_ID='run_aggregations' AIRFLOW_CTX_EXECUTION_DATE='2025-08-22T08:55:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-22T08:55:00+00:00'
+[2025-08-22T08:56:30.403+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-22T08:56:30.548+0000] {etl_ads.py:82} INFO - [Query 1] -- Top-5 кампаний по CTR за последние 30 минут WITH   now() AS now_ts,   now_ts - INTERVAL 30 MINUTE AS window_start SEL (showing up to 5 rows):
+ campaign_id  ctr
+           9  0.5
+          11  0.0
+           8  0.0
+          10  0.0
+          12  0.0
+[2025-08-22T08:56:30.564+0000] {etl_ads.py:267} INFO - [Query 1] сохранён результат: /opt/***/logs/results/query_1_20250822T085630Z.csv
+[2025-08-22T08:56:30.611+0000] {etl_ads.py:82} INFO - [Query 2] -- IP из fraud_alerts за последние 24 часа SELECT   ip,   sum(clicks) AS total_clicks,   max(ts)    AS last_alert_at FRO (showing up to 30 rows):
+           ip  total_clicks       last_alert_at
+ 203.0.113.99           224 2025-08-22 08:56:01
+203.0.113.194            39 2025-08-22 08:56:01
+203.0.113.209            39 2025-08-22 08:56:01
+203.0.113.170            26 2025-08-22 08:56:01
+ 203.0.113.88            26 2025-08-22 08:56:01
+ 203.0.113.18            26 2025-08-22 08:56:01
+ 203.0.113.69            26 2025-08-22 08:56:01
+203.0.113.153            26 2025-08-22 08:56:01
+203.0.113.250            26 2025-08-22 08:56:01
+203.0.113.212            26 2025-08-22 08:56:01
+203.0.113.226            26 2025-08-22 08:56:01
+ 203.0.113.76            26 2025-08-22 08:56:01
+203.0.113.231            26 2025-08-22 08:56:01
+ 203.0.113.68            26 2025-08-22 08:56:01
+203.0.113.206            26 2025-08-22 08:56:01
+203.0.113.178            26 2025-08-22 08:56:01
+  203.0.113.4            26 2025-08-22 08:56:01
+203.0.113.109            26 2025-08-22 08:56:01
+203.0.113.131            26 2025-08-22 08:56:01
+ 203.0.113.55            13 2025-08-22 08:56:01
+203.0.113.197            13 2025-08-22 08:56:01
+203.0.113.173            13 2025-08-22 08:56:01
+203.0.113.144            13 2025-08-22 08:56:01
+ 203.0.113.13            13 2025-08-22 08:56:01
+203.0.113.229            13 2025-08-22 08:56:01
+ 203.0.113.51            13 2025-08-22 08:56:01
+203.0.113.118            13 2025-08-22 08:56:01
+ 203.0.113.44            13 2025-08-22 08:56:01
+ 203.0.113.29            13 2025-08-22 08:56:01
+203.0.113.148            13 2025-08-22 08:56:01
+[2025-08-22T08:56:30.622+0000] {etl_ads.py:267} INFO - [Query 2] сохранён результат: /opt/***/logs/results/query_2_20250822T085630Z.csv
+[2025-08-22T08:56:30.624+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-08-22T08:56:30.626+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-22T08:56:30.703+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=etl_ads_minutely, task_id=run_aggregations, run_id=scheduled__2025-08-22T08:55:00+00:00, execution_date=20250822T085500, start_date=20250822T085629, end_date=20250822T085630
+[2025-08-22T08:56:30.774+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-08-22T08:56:30.857+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-08-22T08:56:30.861+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

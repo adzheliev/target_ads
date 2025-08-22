@@ -1,0 +1,19 @@
+[2025-08-22T08:32:42.212+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-22T08:32:46.160+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_ads_minutely.data_check scheduled__2025-08-22T08:31:00+00:00 [queued]>
+[2025-08-22T08:32:46.235+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_ads_minutely.data_check scheduled__2025-08-22T08:31:00+00:00 [queued]>
+[2025-08-22T08:32:46.240+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2025-08-22T08:32:46.380+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): data_check> on 2025-08-22 08:31:00+00:00
+[2025-08-22T08:32:46.452+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=494) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-22T08:32:46.461+0000] {standard_task_runner.py:64} INFO - Started process 500 to run task
+[2025-08-22T08:32:46.461+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_ads_minutely', 'data_check', 'scheduled__2025-08-22T08:31:00+00:00', '--job-id', '60', '--raw', '--subdir', 'DAGS_FOLDER/etl_ads.py', '--cfg-path', '/tmp/tmppa342f0x']
+[2025-08-22T08:32:46.473+0000] {standard_task_runner.py:91} INFO - Job 60: Subtask data_check
+[2025-08-22T08:32:46.989+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_ads_minutely.data_check scheduled__2025-08-22T08:31:00+00:00 [running]> on host ddee34562b53
+[2025-08-22T08:32:50.571+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_ads_minutely' AIRFLOW_CTX_TASK_ID='data_check' AIRFLOW_CTX_EXECUTION_DATE='2025-08-22T08:31:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-22T08:31:00+00:00'
+[2025-08-22T08:32:50.585+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-22T08:32:52.458+0000] {etl_ads.py:212} INFO - Импрешены за час: 2500, клики за час: 750
+[2025-08-22T08:32:52.486+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-08-22T08:32:52.613+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-22T08:32:53.352+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=etl_ads_minutely, task_id=data_check, run_id=scheduled__2025-08-22T08:31:00+00:00, execution_date=20250822T083100, start_date=20250822T083246, end_date=20250822T083253
+[2025-08-22T08:32:54.889+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-08-22T08:32:59.618+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-08-22T08:32:59.654+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,31 @@
+[2025-08-22T08:55:14.169+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-22T08:55:14.588+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_ads_minutely.fraud_check scheduled__2025-08-22T08:53:00+00:00 [queued]>
+[2025-08-22T08:55:14.606+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_ads_minutely.fraud_check scheduled__2025-08-22T08:53:00+00:00 [queued]>
+[2025-08-22T08:55:14.607+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2025-08-22T08:55:14.636+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): fraud_check> on 2025-08-22 08:53:00+00:00
+[2025-08-22T08:55:14.656+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=737) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-22T08:55:14.660+0000] {standard_task_runner.py:64} INFO - Started process 739 to run task
+[2025-08-22T08:55:14.657+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_ads_minutely', 'fraud_check', 'scheduled__2025-08-22T08:53:00+00:00', '--job-id', '71', '--raw', '--subdir', 'DAGS_FOLDER/etl_ads.py', '--cfg-path', '/tmp/tmpmcy12w3d']
+[2025-08-22T08:55:14.664+0000] {standard_task_runner.py:91} INFO - Job 71: Subtask fraud_check
+[2025-08-22T08:55:14.939+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_ads_minutely.fraud_check scheduled__2025-08-22T08:53:00+00:00 [running]> on host ddee34562b53
+[2025-08-22T08:55:15.307+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_ads_minutely' AIRFLOW_CTX_TASK_ID='fraud_check' AIRFLOW_CTX_EXECUTION_DATE='2025-08-22T08:53:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-22T08:53:00+00:00'
+[2025-08-22T08:55:15.309+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-22T08:55:15.440+0000] {etl_ads.py:299} INFO - fraud_check: вставлено алертов (возможно 0): <clickhouse_connect.driver.summary.QuerySummary object at 0x7f1ece558a10>
+[2025-08-22T08:55:15.519+0000] {etl_ads.py:82} INFO - Последние алерты (за 24 часа) (showing up to 10 rows):
+                 ts            ip  clicks        window_start          window_end
+2025-08-22 08:55:15 203.0.113.231       6 2025-08-22 08:18:30 2025-08-22 08:18:40
+2025-08-22 08:55:15 203.0.113.234       6 2025-08-22 08:14:00 2025-08-22 08:14:10
+2025-08-22 08:55:15   203.0.113.4       6 2025-08-22 07:56:50 2025-08-22 07:57:00
+2025-08-22 08:55:15 203.0.113.248       6 2025-08-22 07:58:20 2025-08-22 07:58:30
+2025-08-22 08:55:15  203.0.113.25       6 2025-08-22 08:16:50 2025-08-22 08:17:00
+2025-08-22 08:55:15 203.0.113.250       6 2025-08-22 08:07:00 2025-08-22 08:07:10
+2025-08-22 08:55:15 203.0.113.242       6 2025-08-22 08:24:40 2025-08-22 08:24:50
+2025-08-22 08:55:15 203.0.113.250       6 2025-08-22 08:18:40 2025-08-22 08:18:50
+2025-08-22 08:55:15  203.0.113.35       6 2025-08-22 08:12:20 2025-08-22 08:12:30
+2025-08-22 08:55:15  203.0.113.28       6 2025-08-22 08:07:50 2025-08-22 08:08:00
+[2025-08-22T08:55:15.521+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-08-22T08:55:15.522+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-22T08:55:15.551+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=etl_ads_minutely, task_id=fraud_check, run_id=scheduled__2025-08-22T08:53:00+00:00, execution_date=20250822T085300, start_date=20250822T085514, end_date=20250822T085515
+[2025-08-22T08:55:15.589+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-08-22T08:55:15.629+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-08-22T08:55:15.633+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

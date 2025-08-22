@@ -1,0 +1,39 @@
+[2025-08-22T08:19:04.991+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-22T08:19:05.599+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_ads_minutely.data_check scheduled__2025-08-22T08:17:00+00:00 [queued]>
+[2025-08-22T08:19:05.629+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_ads_minutely.data_check scheduled__2025-08-22T08:17:00+00:00 [queued]>
+[2025-08-22T08:19:05.630+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2025-08-22T08:19:05.667+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): data_check> on 2025-08-22 08:17:00+00:00
+[2025-08-22T08:19:05.688+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_ads_minutely', 'data_check', 'scheduled__2025-08-22T08:17:00+00:00', '--job-id', '26', '--raw', '--subdir', 'DAGS_FOLDER/etl_ads.py', '--cfg-path', '/tmp/tmphr4xp0rv']
+[2025-08-22T08:19:05.696+0000] {standard_task_runner.py:91} INFO - Job 26: Subtask data_check
+[2025-08-22T08:19:05.700+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=266) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-22T08:19:05.703+0000] {standard_task_runner.py:64} INFO - Started process 268 to run task
+[2025-08-22T08:19:05.838+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_ads_minutely.data_check scheduled__2025-08-22T08:17:00+00:00 [running]> on host ddee34562b53
+[2025-08-22T08:19:06.054+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='etl_ads_minutely' AIRFLOW_CTX_TASK_ID='data_check' AIRFLOW_CTX_EXECUTION_DATE='2025-08-22T08:17:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-22T08:17:00+00:00'
+[2025-08-22T08:19:06.058+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-22T08:19:06.167+0000] {etl_ads.py:212} INFO - Импрешены за час: 0, клики за час: 0
+[2025-08-22T08:19:06.168+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-22T08:19:06.169+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_ads.py", line 214, in data_check
+    raise RuntimeError("В ClickHouse нет свежих данных за последний час.")
+RuntimeError: В ClickHouse нет свежих данных за последний час.
+[2025-08-22T08:19:06.197+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_ads_minutely, task_id=data_check, run_id=scheduled__2025-08-22T08:17:00+00:00, execution_date=20250822T081700, start_date=20250822T081905, end_date=20250822T081906
+[2025-08-22T08:19:06.217+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 26 for task data_check (В ClickHouse нет свежих данных за последний час.; 268)
+[2025-08-22T08:19:06.267+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-08-22T08:19:06.333+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-08-22T08:19:06.336+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
